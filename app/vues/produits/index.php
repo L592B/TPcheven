@@ -28,7 +28,6 @@
                 <?php if ($produit['stock'] > 0 && $produit['stock'] < 5): ?><span class="badge">Plus que <?= $produit['stock'] ?> !</span><?php endif; ?>
             </p>
             <form method="post" action="<?= url('panier/ajouter') ?>">
-                <?= champ_jeton() ?>
                 <input type="hidden" name="id" value="<?= $produit['id'] ?>">
                 <button class="btn" <?= $produit['stock'] < 1 ? 'disabled' : '' ?>>
                     <?= $produit['stock'] < 1 ? 'Rupture' : 'Ajouter au panier' ?>

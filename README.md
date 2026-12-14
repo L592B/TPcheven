@@ -23,7 +23,7 @@ app/
   noyau/
     Bdd.php               Connexion PDO unique
     Controleur.php        Classe mère : afficher(), rediriger(), contrôle d'accès
-    fonctions.php         echapper(), prix(), url(), jeton anti-CSRF, message()
+    fonctions.php         echapper(), prix(), url(), message()
   modeles/                MODÈLES : accès aux données (requêtes SQL)
     Produit.php  Categorie.php  Utilisateur.php  Commande.php  Panier.php (session)
   controleurs/            CONTRÔLEURS : reçoivent la requête, appellent les modèles, choisissent la vue
@@ -54,7 +54,6 @@ Le site n'utilise plus de JavaScript : le panier fonctionne avec de simples form
 - Requêtes préparées (anti-injection SQL)
 - `htmlspecialchars` à l'affichage (anti-XSS)
 - `password_hash` / `password_verify`
-- Jeton CSRF sur tous les formulaires
 - Page admin réservée aux comptes `est_admin = 1`
 - Dossiers `app/`, `config/` et `sql/` inaccessibles depuis le navigateur sous Apache (`.htaccess`)
 

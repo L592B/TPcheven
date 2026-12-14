@@ -6,7 +6,6 @@ class CompteControleur extends Controleur
     {
         $erreur = '';
         if ($this->estPost()) {
-            verifier_jeton();
             $utilisateur = Utilisateur::parEmail(trim($_POST['email'] ?? ''));
 
             if ($utilisateur && password_verify($_POST['mot_de_passe'] ?? '', $utilisateur['mot_de_passe'])) {
@@ -23,7 +22,6 @@ class CompteControleur extends Controleur
     {
         $erreur = '';
         if ($this->estPost()) {
-            verifier_jeton();
             $nom = trim($_POST['nom'] ?? '');
             $email = trim($_POST['email'] ?? '');
             $motDePasse = $_POST['mot_de_passe'] ?? '';

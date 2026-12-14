@@ -1,7 +1,6 @@
 <?php /** @var array $donnees */ ?>
 <form method="post" action="<?= url('inscription') ?>" class="formulaire">
     <h1>Inscription</h1>
-    <?= champ_jeton() ?>
     <?php if ($donnees['erreur']): ?><p class="alerte"><?= echapper($donnees['erreur']) ?></p><?php endif; ?>
     <label>Nom <input type="text" name="nom" required value="<?= echapper($_POST['nom'] ?? '') ?>"></label>
     <label>Email <input type="email" name="email" required value="<?= echapper($_POST['email'] ?? '') ?>"></label>

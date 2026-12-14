@@ -9,7 +9,6 @@
         <p><?= $donnees['produit']['stock'] > 0 ? $donnees['produit']['stock'] . ' en stock' : 'Rupture de stock' ?></p>
         <?php if ($donnees['produit']['stock'] > 0): ?>
             <form method="post" action="<?= url('panier/ajouter') ?>">
-                <?= champ_jeton() ?>
                 <input type="hidden" name="id" value="<?= $donnees['produit']['id'] ?>">
                 <input type="number" name="quantite" value="1" min="1" max="<?= $donnees['produit']['stock'] ?>">
                 <button class="btn">Ajouter au panier</button>

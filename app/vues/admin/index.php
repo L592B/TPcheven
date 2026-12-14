@@ -9,7 +9,6 @@
 <form method="post" action="<?= url('admin/enregistrer') ?>" class="formulaire large">
     <h2><?= $donnees['aModifier']['id'] ? 'Modifier « ' . echapper($donnees['aModifier']['nom']) . ' »' : 'Ajouter un produit' ?></h2>
     <?php if ($donnees['erreur']): ?><p class="alerte"><?= echapper($donnees['erreur']) ?></p><?php endif; ?>
-    <?= champ_jeton() ?>
     <input type="hidden" name="id" value="<?= (int) $donnees['aModifier']['id'] ?>">
     <label>Nom <input type="text" name="nom" required value="<?= echapper($donnees['aModifier']['nom']) ?>"></label>
     <label>Description <textarea name="description" rows="3"><?= echapper($donnees['aModifier']['description']) ?></textarea></label>
@@ -44,7 +43,6 @@
             <td class="actions">
                 <a href="<?= url('admin', ['modifier' => $produit['id']]) ?>">Modifier</a>
                 <form method="post" action="<?= url('admin/supprimer') ?>" onsubmit="return confirm('Supprimer ce produit ?')">
-                    <?= champ_jeton() ?>
                     <button class="btn-lien" name="id" value="<?= $produit['id'] ?>">Supprimer</button>
                 </form>
             </td>

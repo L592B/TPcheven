@@ -22,13 +22,12 @@ abstract class Controleur
         return $_SERVER['REQUEST_METHOD'] === 'POST';
     }
 
-    // Pour les actions qui modifient des données : formulaire POST + jeton valides
+    // Pour les actions qui modifient des données : formulaire POST obligatoire
     protected function exigerPost(): void
     {
         if (!$this->estPost()) {
             $this->rediriger('');
         }
-        verifier_jeton();
     }
 
     protected function exigerConnexion(): void

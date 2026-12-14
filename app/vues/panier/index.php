@@ -13,7 +13,6 @@
                 <td><?= prix($ligne['prix']) ?></td>
                 <td>
                     <form method="post" action="<?= url('panier/modifier') ?>">
-                        <?= champ_jeton() ?>
                         <input type="hidden" name="id" value="<?= $ligne['id'] ?>">
                         <input type="number" name="quantite" value="<?= $ligne['quantite'] ?>" min="1" max="<?= $ligne['stock'] ?>">
                         <button class="btn-lien">Mettre à jour</button>
@@ -22,7 +21,6 @@
                 <td><?= prix($ligne['sous_total']) ?></td>
                 <td>
                     <form method="post" action="<?= url('panier/retirer') ?>">
-                        <?= champ_jeton() ?>
                         <input type="hidden" name="id" value="<?= $ligne['id'] ?>">
                         <button class="btn-lien">Retirer</button>
                     </form>
@@ -35,7 +33,6 @@
 
     <?php if (isset($_SESSION['utilisateur'])): ?>
         <form method="post" action="<?= url('commande/valider') ?>" class="valider">
-            <?= champ_jeton() ?>
             <button class="btn">Valider la commande</button>
         </form>
     <?php else: ?>
